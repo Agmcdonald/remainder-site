@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access Control Policy — Remainder</title>
+<style>
+  :root { color-scheme: dark; }
+  body { background:#0c110e; color:#f2f4f1;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 680px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+  h1 .dot { color:#F5E547; }
+  .updated { color:#5c6a62; font-size:13px; margin-bottom:36px; }
+  h2 { font-size:15px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase;
+       color:#4a9e78; margin:36px 0 10px; }
+  p, li { color:#c9d1cc; }
+  ul { padding-left:22px; }
+</style>
+</head>
+<body>
+
+<h1>Remainder<span class="dot">.</span> — Access Control Policy</h1>
+<p class="updated">Adopted July 11, 2026 · Reviewed on any change to systems or personnel</p>
+
+<h2>Scope</h2>
+<p>This policy governs access to all systems that store or process consumer
+financial data or secrets for the Remainder application: the production API
+server and its hosting account, the Plaid developer dashboard, source code
+repositories, and the development machine.</p>
+
+<h2>Personnel</h2>
+<p>Remainder is operated by a single authorized individual (the owner). No
+other person holds credentials to any in-scope system. Should additional
+personnel ever be granted access, this policy will be revised first, and
+access will be provisioned per-person with least privilege.</p>
+
+<h2>Authentication requirements</h2>
+<ul>
+  <li>Every in-scope account is a unique, per-service account; credentials
+      are never shared or reused across services.</li>
+  <li>Multi-factor authentication is required on all accounts capable of
+      accessing consumer data or secrets (source control, hosting, Plaid
+      dashboard, and the identity provider used for sign-in).</li>
+  <li>The development machine requires authentication at login, locks
+      automatically, and uses full-disk encryption (FileVault).</li>
+</ul>
+
+<h2>Secrets</h2>
+<ul>
+  <li>API secrets (Plaid keys, server API key) exist only in server-side
+      environment variables and are excluded from source control.</li>
+  <li>The iOS application never contains or receives the Plaid secret.</li>
+  <li>Any suspected compromise triggers immediate rotation of the affected
+      key.</li>
+</ul>
+
+<h2>Least privilege and data minimization</h2>
+<ul>
+  <li>The production server holds only Plaid access tokens — never consumer
+      balances, transactions, or credentials.</li>
+  <li>No third-party service is granted access to consumer data beyond
+      Plaid itself.</li>
+  <li>Plaid access is revoked (via /item/remove) and stored tokens deleted
+      when the user disconnects an account or deletes their data.</li>
+</ul>
+
+<h2>Review</h2>
+<p>This policy is reviewed whenever a system, vendor, or person is added or
+removed, and at minimum annually.</p>
+
+</body>
+</html>
